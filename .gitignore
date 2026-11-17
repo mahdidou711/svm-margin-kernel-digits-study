@@ -1,0 +1,22 @@
+# Regenerable outputs (make all / make figures)
+results/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.mplconfig/
+
+# Local configuration and temporary files
+.env
+.env.*
+.vscode/
+.idea/
+*.tmp
+*~
+.DS_Store
+Thumbs.db
