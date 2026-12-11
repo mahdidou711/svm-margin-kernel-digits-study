@@ -1,11 +1,13 @@
 svm-margin-kernel-digits-study
 Copyright (c) 2026 Bouama Mehdi, released under the MIT License (see LICENSE).
 
-This project builds on third-party software and data. No third-party file is
-redistributed in this repository; dependencies are installed from PyPI.
+This project builds on third-party software and data. Dependencies are
+installed from PyPI. The derived figure identified below includes examples
+from a third-party dataset.
 
 1. scikit-learn (BSD-3-Clause)
-   Copyright (c) 2007-2025 The scikit-learn developers.
+   Copyright (c) 2007-2024 The scikit-learn developers.
+   All rights reserved.
    https://scikit-learn.org/
    The experiments adapt usage patterns from the scikit-learn 1.8 documentation
    and examples: SVC with linear, polynomial, RBF and sigmoid kernels,
@@ -45,9 +47,11 @@ redistributed in this repository; dependencies are installed from PyPI.
    bundled with scikit-learn (1797 images of 8 x 8 pixels, 10 classes).
    Original source: E. Alpaydin and C. Kaynak
    (Bogazici, Istanbul), UCI Machine Learning Repository,
-   https://archive.ics.uci.edu/dataset/80 (CC BY 4.0).
-   The data are loaded at run time through scikit-learn and are not stored in
-   this repository.
+   https://doi.org/10.24432/C50P49
+   License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+   The experiments load the raw data at run time through scikit-learn.
+   assets/errors.png reproduces six examples from the dataset as enlarged
+   grayscale images with true and predicted labels.
 
 3. Other runtime dependencies (not redistributed)
    NumPy (BSD-3-Clause), SciPy (BSD-3-Clause), pandas (BSD-3-Clause),

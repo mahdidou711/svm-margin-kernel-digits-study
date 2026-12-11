@@ -1,12 +1,12 @@
 # SVM margin, kernel and digits study
 
-Three small, fully reproducible support vector machine experiments built on scikit-learn:
+Three support vector machine experiments built on scikit-learn:
 
 1. a maximum-margin linear SVM on two Gaussian clouds;
 2. a polynomial kernel with cross-validated `C` and degree, plus Platt probability calibration;
 3. kernel and `C` selection on the `load_digits` dataset, with an error analysis on a held-out half.
 
-All data generators, random seeds, hyperparameter grids, cross-validation folds and train/test splits are fixed, so every number below is regenerated exactly by the code.
+The data generators, random seeds, hyperparameter grids, cross-validation folds and train/test splits are fixed.
 
 ## Methodology
 
@@ -16,11 +16,11 @@ All data generators, random seeds, hyperparameter grids, cross-validation folds 
 | **2. Polynomial kernel and Platt scaling** | 300 Gaussian points (variance 0.25, seed 0) labelled by their side of `y = x(x−1)(x+1)`, then shifted by ±0.2 in `x₂` to open a gap | `SVC(kernel='poly', gamma=1, coef0=1)`; grid `C ∈ {0.01, …, 1000}` × degree `1…6`; 5-fold `StratifiedKFold` without shuffling; first tied configuration in `ParameterGrid` order retained; final model fitted with `probability=True` (seed 0) | Mean CV accuracy; decision function and `P(Y=+1 \| x)` on a 200 × 200 grid |
 | **3. Digits** | `load_digits`: 1797 images of 8 × 8 pixels, flattened to 64 raw features; first 898 samples for training, last 899 for testing (no shuffling) | `SVC(gamma=0.001)`; grid kernel ∈ {poly, rbf, sigmoid} × `C ∈ {0.01, …, 1000}`; 5-fold `StratifiedKFold` on the training half only; compared with the default `SVC(gamma=0.001)` as reference | Test accuracy, confusion matrix, confused pairs, per-image comparison with the reference |
 
-Convergence warnings are promoted to errors during fitting, and the test half is used by neither the search nor the two final fits.
+The polynomial and digits experiments treat convergence warnings as errors during fitting. The digits search and both final fits use only the training half.
 
 ## Results
 
-All values are produced by `make all` and checked by the tests.
+The results below come from running `make all` on a host with Python 3.12 and the pinned dependencies. The test suite checks selected results and behaviours. Use `make repro` to rerun the experiments and compare the numerical archives.
 
 ### Experiment 1: maximum-margin linear SVM
 
@@ -57,6 +57,8 @@ All values are produced by `make all` and checked by the tests.
 ![Confusion matrix](assets/confusion_matrix.png)
 
 ![Frequent confusions](assets/errors.png)
+
+Six example images from E. Alpaydin and C. Kaynak’s [Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49) dataset, via scikit-learn’s `load_digits`, are enlarged and annotated in this figure. The examples are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ![Selected model versus reference](assets/reference_comparison.png)
 
